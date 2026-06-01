@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mashinani tahrirlash | Admin Panel</title>
+    <style>
+        :root {
+            --primary: #10b981; /* Yashil emerald */
+            --bg: #0f172a;      /* To'q ko'k/qora fon */
+            --card: #1e293b;
+            --text: #f8fafc;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .edit-card {
+            background-color: var(--card);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid #334155;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid #334155;
+            background-color: #0f172a;
+            color: white;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            margin: 10px 0;
+            border: 2px solid #334155;
+        }
+
+        .btn-save {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-save:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 1rem;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .back-link:hover {
+            color: var(--text);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="edit-card">
+        <h2>Mashinani tahrirlash</h2>
+
+        <form action="/admin/edit/{{ car.id }}" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label>Mashina modeli</label>
+                <input type="text" name="model" value="{{ car.model }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Narxi</label>
+                <input type="text" name="narxi" value="{{ car.narxi }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Hozirgi rasm</label>
+                <img src="{{ car.image }}" class="image-preview" alt="Auto">
+            </div>
+
+            <div class="form-group">
+                <label>Yangi rasm (tanlash ixtiyoriy)</label>
+                <input type="file" name="image_file" accept="image/*" style="color: #64748b;">
+            </div>
+
+            <button type="submit" class="btn-save">O'ZGARISHLARNI SAQLASH</button>
+        </form>
+
+        <a href="/admin/panel" class="back-link">← Orqaga qaytish</a>
+    </div>
+<!-- edit_car.html ichidagi formaga qo'shing -->
+<div class="form-group">
+    <label>Batafsil ma'lumot (Tavsif)</label>
+    <textarea name="tavsif" style="width: 100%; height: 100px; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid #334155; background-color: #0f172a; color: white; outline: none; resize: vertical;">{{ car.tavsif }}</textarea>
+</div>
+</body>
+</html>

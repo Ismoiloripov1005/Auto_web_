@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+    <style>
+        body {
+            background-color: #121212;
+            min-height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+            color: #fff;
+        }
+        .form-container {
+            background-color: #1e1e1e;
+            padding: 30px;
+            border-radius: 10px;
+            width: 680px;
+            margin: 30px auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        h2 { color: white; text-align: center; margin-bottom: 20px; }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            background: #ffffff;
+            box-sizing: border-box;
+        }
+        label { color: #ccc; font-size: 14px; }
+        .btn-save {
+            width: 100%;
+            padding: 12px;
+            background-color: #e50914; /* Rasmdagi kabi qizil rang */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn-save:hover { background-color: #b20710; }
+        .back-link {
+            display: block;
+            text-align: center;
+            color: #888;
+            text-decoration: none;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+        .top-links {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        .top-links a {
+            color: #9fd7ff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .cars-list {
+            margin-top: 20px;
+            border-top: 1px solid #333;
+            padding-top: 10px;
+        }
+        .cars-list h3 {
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        .cars-list ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .cars-list li {
+            border: 1px solid #2f2f2f;
+            border-radius: 6px;
+            padding: 10px;
+            margin-bottom: 8px;
+            background: #191919;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="top-links">
+            <a href="/">Asosiy sahifa</a>
+            <a href="/admin/logout">Chiqish</a>
+        </div>
+        <h2>Admin Panel - Yangi mashina qo'shish</h2>
+        <form action="/admin/add" method="POST" enctype="multipart/form-data">
+            <input type="text" name="model" placeholder="Mashina nomi (masalan: Malibu)" required>
+            <input type="text" name="narxi" placeholder="Narxi (masalan: 35,000 $)" required>
+
+            <label>Poster tanlang (Rasm fayli):</label>
+            <input type="file" name="image_file" accept=".png,.jpg,.jpeg,.webp,.gif" required>
+
+            <button type="submit" class="btn-save">SAQLASH</button>
+        </form>
+        <div class="cars-list">
+            <h3>Hozirgi mashinalar ({{ cars|length }})</h3>
+            <ul>
+                {% for car in cars %}
+                <li>
+                    <strong>{{ car.model }}</strong> - {{ car.narxi }}<br>
+                    <small>{{ car.image }}</small>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        <a href="/" class="back-link">Orqaga qaytish</a>
+    </div>
+<!-- templates/admin.html ning yangilangan ro'yxat qismi -->
+<div class="cars-list">
+    <h3>Hozirgi mashinalar ({{ cars|length }})</h3>
+    <ul>
+        {% for car in cars %}
+        <li style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <strong>{{ car.model }}</strong> - {{ car.narxi }}<br>
+                <small style="color: #888;">{{ car.image }}</small>
+            </div>
+            <div class="action-buttons" style="display: flex; gap: 10px;">
+                <!-- Tahrirlash tugmasi (GET so'rovi yuboradi) -->
+                <a href="/admin/edit/{{ car.id }}" class="btn-edit" style="background-color: #f59e0b; color: white; padding: 8px 12px; text-decoration: none; border-radius: 5px; font-size: 13px;">Tahrirlash</a>
+
+                <!-- O'chirish tugmasi (POST so'rovi yuboradi - xavfsizlik uchun) -->
+                <form action="/admin/delete/{{ car.id }}" method="POST" style="margin: 0;" onsubmit="return confirm('Haqiqatan ham ushbu mashinani o\'chirmoqchimisiz?')">
+                    <button type="submit" class="btn-delete" style="background-color: #ef4444; color: white; padding: 8px 12px; border: none; border-radius: 5px; font-size: 13px; cursor: pointer;">O'chirish</button>
+                </form>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+</body>
+</html>

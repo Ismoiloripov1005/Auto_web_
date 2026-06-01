@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Ismoil Avto - Premium Uslub</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        :root {
+            --dark: #000000;
+            --white: #ffffff;
+            --gray: #f3f4f6;
+            --text-gray: #6b7280;
+            --accent: #10b981;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: var(--dark);
+            overflow-x: hidden;
+            background: var(--dark);
+        }
+
+        /* ORQA FON - QOTGAN HOLATDA */
+        .page-background {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            /* Bu yerda orqa fon uchun rasm */
+            background: url('{{ url_for("static", filename="image_8.png") }}') no-repeat center center;
+            background-size: cover;
+            filter: blur(8px) brightness(0.2) grayscale(100%);
+            z-index: -1;
+        }
+
+        /* QOTGAN TEPASI (HEADER) */
+        .fixed-header {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 120px; /* Balandlikni biroz oshirdik rasm sig'ishi uchun */
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .header-content {
+            text-align: center;
+        }
+
+        /* LOGOTIP STILI */
+        .main-logo {
+            height: 50px;
+            width: auto;
+            margin-bottom: 5px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .header-content h1 {
+            color: var(--white);
+            margin: 0;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .header-content p {
+            color: var(--accent);
+            margin: 0;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* QOTGAN PASTI (FOOTER) */
+        .fixed-footer {
+            position: fixed;
+            bottom: 0; left: 0;
+            width: 100%;
+            height: 90px;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .phone-number {
+            font-size: 1.3rem;
+            color: var(--accent);
+            font-weight: bold;
+            text-decoration: none;
+            margin-bottom: 5px;
+        }
+
+        .social-link {
+            text-decoration: none;
+            color: var(--text-gray);
+            margin: 0 10px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .social-link:hover { color: var(--white); }
+
+        /* MARKAZIY QISM */
+        .scrolling-content {
+            padding: 140px 0 110px 0;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .car-card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 25px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.07);
+            width: 100%;
+            max-width: 360px;
+            margin: 0 auto;
+            color: var(--white);
+            transition: 0.4s;
+        }
+
+        .car-image {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .car-content {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .car-title {
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        .price-tag {
+            font-size: 1.5rem;
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .btn-more {
+            background: var(--white);
+            color: var(--dark);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            transition: 0.3s;
+        }
+
+        .btn-more:hover {
+            transform: scale(1.05);
+            background: var(--accent);
+            color: white;
+        }
+
+        .details-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s ease;
+            background: rgba(255,255,255,0.01);
+        }
+
+        .details-panel.active {
+            max-height: 800px;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 20px;
+        }
+
+        .spec-item {
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 10px;
+            border-radius: 12px;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .spec-value { display: block; font-weight: bold; color: var(--white); }
+        .spec-label { font-size: 0.6rem; color: var(--text-gray); text-transform: uppercase; }
+
+        .description {
+            padding: 0 20px 25px;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: var(--text-gray);
+            text-align: center;
+        }
+
+        .swiper-button-next, .swiper-button-prev { color: var(--white); scale: 0.7; }
+        .swiper-pagination-bullet { background: var(--white); }
+    </style>
+</head>
+<body>
+    <div class="page-background"></div>
+
+    <div class="fixed-header">
+        <div class="header-content">
+            <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Osiyo Avto Logo" class="main-logo">
+            <h1>Ismoil Avto</h1>
+            <p>Premium klassdagi avtomobillar</p>
+        </div>
+    </div>
+
+    <div class="scrolling-content">
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper" id="car-list"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+
+    <div class="fixed-footer">
+        <a href="tel:+998915381121" class="phone-number">+998 91 538 11 21</a>
+        <div class="social-links">
+            <a href="https://t.me/Ismoil1005" target="_blank" class="social-link">Telegram</a>
+            <a href="https://www.instagram.com/ismoil_1005_/" target="_blank" class="social-link">Instagram</a>
+            <a href="http://www.youtube.com/@Oripov_Ismoil" target="_blank" class="social-link">YouTube</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        fetch('/api/cars')
+    .then(res => res.json())
+    .then(data => {
+        const wrapper = document.getElementById('car-list');
+        data.forEach((car, index) => {
+            wrapper.innerHTML += `
+                <div class="swiper-slide">
+                    <div class="car-card">
+                        <img src="${car.image}" class="car-image">
+                        <div class="car-content">
+                            <div class="car-title">${car.model}</div>
+                            <div class="price-tag">${car.narxi}</div>
+                            <button class="btn-more" onclick="toggleDetails(${index})">Batafsil</button>
+                        </div>
+
+                        <div class="details-panel" id="details-${index}">
+                            <div class="specs-grid">
+                                <div class="spec-item"><span class="spec-value">2.0 L</span><span class="spec-label">Dvigatel</span></div>
+                                <div class="spec-item"><span class="spec-value">9-AT</span><span class="spec-label">Uzatma</span></div>
+                                <div class="spec-item"><span class="spec-value">236 ot</span><span class="spec-label">Quvvat</span></div>
+                                <div class="spec-item"><span class="spec-value">7.2 L</span><span class="spec-label">Sarf</span></div>
+                            </div>
+
+                            <!-- MANA SHU JOYNI O'ZGARTIRDIK -->
+                            <div class="description">
+                                ${car.tavsif ? car.tavsif : car.model + " — ushbu avtomobil haqida batafsil ma'lumot tez orada qo'shiladi."}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+
+                new Swiper(".mySwiper", {
+                    slidesPerView: "auto",
+                    centeredSlides: true,
+                    spaceBetween: 30,
+                    pagination: { el: ".swiper-pagination", clickable: true },
+                    navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+                    grabCursor: true,
+                    loop: true
+                });
+            });
+
+        function toggleDetails(index) {
+            const panel = document.getElementById(`details-${index}`);
+            panel.classList.toggle('active');
+            const btn = panel.previousElementSibling.querySelector('.btn-more');
+            btn.innerText = panel.classList.contains('active') ? "Yopish" : "Batafsil";
+        }
+    </script>
+</body>
+</html>
